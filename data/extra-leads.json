@@ -1,9 +1,9 @@
 {
   "note": "Roles gathered from job boards without an agent page (Escape the City, Welcome to the Jungle, Intelligent People). Each daily run replaces the list for any source it scanned. src: etc | wttj | ip.",
   "scanned": {
-    "ip": "2026-11-29",
-    "wttj": "2026-11-29",
-    "etc": "2026-11-29"
+    "ip": "2026-11-30",
+    "wttj": "2026-11-30",
+    "etc": "2026-11-30"
   },
   "leads": [
     {
@@ -68,7 +68,7 @@
       "industry": "Welfare services tech for social good",
       "location": "London",
       "mode": "Fully remote",
-      "salary": "£50–65k",
+      "salary": "£45–60k",
       "url": "https://www.welcometothejungle.com/en/companies/beam-1/jobs/user-enablement-specialist_london",
       "flags": [
         "Link slug says user enablement specialist"
@@ -85,7 +85,7 @@
       "industry": "Embedded investment platform (fintech)",
       "location": "London",
       "mode": "Hybrid (a few days home)",
-      "salary": "Â£45,000â€“Â£60,000",
+      "salary": "£45,000–£60,000",
       "posted": "2026-11-27",
       "url": "https://www.welcometothejungle.com/en/companies/seccl/jobs/customer-success-manager_london_demzbvbr",
       "flags": [
@@ -170,7 +170,7 @@
       "posted": "2026-11-28",
       "url": "https://www.welcometothejungle.com/en/companies/wunderkind/jobs/customer-success-associate_london_fms2hpta",
       "flags": [
-        "Associate title: pay may sit below Â£45k",
+        "Associate title: pay may sit below £45k",
         "CS agent board earlier screened a Wunderkind CS role as on-site: check"
       ],
       "added": "2026-11-28"
@@ -376,25 +376,6 @@
       "added": "2026-11-28"
     },
     {
-      "src": "wttj",
-      "family": "Customer Success",
-      "title": "Customer Success Executive",
-      "company": "ClearScore",
-      "fit": "Adjacent",
-      "industry": "Fintech (credit score marketplace; Score mortgage platform)",
-      "location": "London",
-      "mode": "No remote",
-      "salary": "",
-      "posted": "2026-11-28",
-      "url": "https://www.welcometothejungle.com/en/companies/clearscore/jobs/customer-success-executive_london_fmt3dfu2",
-      "flags": [
-        "Listed as no remote on WTTJ",
-        "Executive title: pay may sit below £50k",
-        "Also on the CS agent page"
-      ],
-      "added": "2026-11-29"
-    },
-    {
       "src": "etc",
       "family": "Customer Success",
       "title": "Enterprise Customer Success Manager",
@@ -448,7 +429,7 @@
     {
       "src": "etc",
       "family": "Account Management",
-      "title": "Account Manager â€“ Live Events",
+      "title": "Account Manager – Live Events",
       "company": "Togather",
       "fit": "Adjacent",
       "industry": "Events booking platform",
@@ -610,21 +591,6 @@
       ],
       "added": "2026-11-27",
       "posted": "2026-11-02"
-    },
-    {
-      "src": "etc",
-      "family": "Product",
-      "title": "Product Manager – B2B Products",
-      "company": "Forest",
-      "fit": "Core",
-      "industry": "E-bike sharing",
-      "location": "London (Moorgate)",
-      "mode": "Not stated",
-      "salary": "",
-      "url": "https://www.escapethecity.org/opportunity/61644-product-manager-%E2%80%93-b2b-products-at-forest",
-      "flags": [],
-      "posted": "2026-11-13",
-      "added": "2026-11-22"
     },
     {
       "src": "etc",
