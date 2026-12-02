@@ -277,12 +277,11 @@ main{padding-block:var(--space-lg) calc(var(--space-2xl) + 56px);min-width:0}
 .fresh-bar .hint{flex:1 1 280px;min-width:0}
 
 /* referral vs other routes */
-.ref-verdict{max-width:80ch}
 .ref-cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:var(--space-md) var(--space-xl)}
 .ref-row{display:flex;flex-direction:column;gap:var(--space-xs);min-width:0}
 .ref-name{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-xs)}
 .ref-name h3{font-size:var(--text-md)}
-.ref .hbar{grid-template-columns:minmax(0,8rem) minmax(0,1fr) minmax(0,6.5rem)}
+.ref .hbar{grid-template-columns:minmax(0,11rem) minmax(0,1fr) minmax(0,6.5rem)}
 .ref-unknown{margin:var(--space-2xs) 0 0;padding-left:var(--space-md);display:flex;flex-direction:column;gap:var(--space-3xs)}
 .linkish{border:0;background:none;padding:var(--space-3xs) 0;color:var(--color-accent);font:inherit;font-size:var(--text-sm);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.16em}
 .linkish:hover{color:var(--color-accent-hover)}
@@ -553,7 +552,7 @@ textarea.todo-text:focus-visible{outline-offset:-2px;background:var(--color-surf
     <div class="panels">
       <div class="panel"><h2 class="sec-h">Applications per week</h2><div id="weekly"></div></div>
       <div class="panel"><h2 class="sec-h">Where things stand</h2><div id="funnel" class="stack"></div></div>
-      <div class="panel wide ref"><div class="rt-hd"><h2 class="sec-h">Referral / network vs other routes</h2><div class="rt-legend"><span><span class="sw" style="background:var(--s-conv)" aria-hidden="true"></span>Moved on: a conversation or an interview</span><span><span class="sw" style="background:var(--s-final)" aria-hidden="true"></span>Got an interview</span></div></div><p class="ref-verdict" id="refVerdict"></p><div id="refCmp" class="ref-cmp"></div><div id="refMore"></div></div>
+      <div class="panel wide ref"><h2 class="sec-h">Referral/Network vs Others</h2><div id="refCmp" class="ref-cmp"></div><div id="refMore"></div></div>
       <div class="panel wide iv"><div class="iv-a"><h2 class="sec-h">Interview hit rate</h2><p class="hint">Counts every interview you got, including ones that later ended in a rejection, a withdrawal or silence.</p><div id="ivFunnel" class="stack"></div></div><div class="iv-b"><h3 class="sec-h">Roles that got an interview</h3><div id="ivList" class="iv-wrap"></div></div></div>
       <div class="panel wide"><div class="rt-hd"><h2 class="sec-h">Roles applied for, by type</h2><div class="rt-legend" id="rtLegend"></div></div><div id="tracks" class="rt"></div><p class="note" id="rtNote"></p></div>
     </div>
@@ -825,19 +824,13 @@ function renderReferral(sent){
   const pct=(x,n)=>n?Math.round(x/n*100):0, st=xs=>({n:xs.length, m:xs.filter(movedOn).length, i:xs.filter(a=>reachedRank(a)>0).length});
   const ref=sent.filter(isReferral), other=sent.filter(a=>a.source&&!isReferral(a)), unknown=sent.filter(a=>!a.source);
   const R=st(ref), O=st(other);
-  const row=(name,s,v)=>`<div class="ref-row"><div class="ref-name"><h3>${name}</h3><span class="hint num">${s.n} application${s.n===1?"":"s"}</span></div>
-    <div class="ref-bars">${[["Moved on","--s-conv",s.m],["Got an interview","--s-final",s.i]].map(([l,c,x])=>`<div class="hbar"><span>${l}</span><span class="tr"><span class="fl" style="display:block;width:${pct(x,s.n)}%;background:var(${c})"></span></span><span class="num"><b>${pct(x,s.n)}%</b> <span class="note">${x}/${s.n}</span></span></div>`).join("")}</div></div>`;
-  $("#refCmp").innerHTML=row("Referral / network",R)+row("Other routes",O);
-  const pr=pct(R.m,R.n), po=pct(O.m,O.n), small=R.n<10||O.n<10;
-  $("#refVerdict").innerHTML = !R.n ? "No applications are marked <b>Referral / network</b> yet, so there’s nothing to compare. Set “Found via” on any job that came through someone you know."
-    : pr>po ? `<b>Supports the hypothesis so far.</b> Referral and network applications moved on ${pr}% of the time, against ${po}% for other routes${po?`, about ${(pr/po).toFixed(1)} times as often`:""}.`
-    : pr===po ? `<b>No difference so far.</b> Both moved on ${pr}% of the time.`
-    : `<b>Doesn’t support the hypothesis so far.</b> Referral and network applications moved on ${pr}% of the time, against ${po}% for other routes.`;
-  if(R.n && small) $("#refVerdict").innerHTML += ` <span class="hint">Early signal: with ${R.n} referral${R.n===1?"":"s"} and ${O.n} other applications, a single result shifts these numbers a lot.</span>`;
+  const row=(name,s)=>`<div class="ref-row"><div class="ref-name"><h3>${name}</h3><span class="hint num">${s.n} applied</span></div>
+    <div class="hbar"><span>Progressed to interview</span><span class="tr"><span class="fl" style="display:block;width:${pct(s.m,s.n)}%;background:var(--s-final)"></span></span><span class="num"><b>${pct(s.m,s.n)}%</b> <span class="note">${s.m}/${s.n}</span></span></div></div>`;
+  $("#refCmp").innerHTML=row("Referral/Network",R)+row("Others",O);
   const bySrc={}; sent.forEach(a=>{ const k=a.source||"Not recorded"; (bySrc[k]=bySrc[k]||[]).push(a) });
-  const srcRows=Object.entries(bySrc).sort((a,b)=>b[1].length-a[1].length).map(([k,xs])=>{ const s=st(xs); return `<tr><td>${esc(k)}${isReferral({source:k})?' <span class="tag co">referral</span>':""}</td><td class="num">${s.n}</td><td class="num">${pct(s.m,s.n)}% <span class="note">(${s.m})</span></td><td class="num">${pct(s.i,s.n)}% <span class="note">(${s.i})</span></td></tr>` }).join("");
-  $("#refMore").innerHTML=`<details class="rt-titles"><summary>By “Found via”</summary><div class="iv-wrap"><table class="iv-t"><thead><tr><th scope="col">Found via</th><th scope="col">Applied</th><th scope="col">Moved on</th><th scope="col">Interview</th></tr></thead><tbody>${srcRows}</tbody></table></div></details>`
-    + (unknown.length?`<details class="rt-titles"><summary>${unknown.length} application${unknown.length===1?"":"s"} with no “Found via”, left out of the comparison</summary><p class="hint">Some of these may have come through your network. Open one to set “Found via” and the comparison updates straight away.</p><ul class="ref-unknown">${unknown.slice().sort((a,b)=>(b.applied||"").localeCompare(a.applied||"")).map(a=>`<li><button type="button" class="linkish" data-open="${esc(a.id)}">${esc(a.role)}${a.company?` at ${esc(a.company)}`:""}</button>${movedOn(a)?' <span class="tag prep">moved on</span>':""}</li>`).join("")}</ul></details>`:"");
+  const srcRows=Object.entries(bySrc).sort((a,b)=>b[1].length-a[1].length).map(([k,xs])=>{ const s=st(xs); return `<tr><td>${esc(k)}</td><td class="num">${s.n}</td><td class="num">${pct(s.m,s.n)}% <span class="note">(${s.m})</span></td></tr>` }).join("");
+  $("#refMore").innerHTML=`<details class="rt-titles"><summary>By source</summary><div class="iv-wrap"><table class="iv-t"><thead><tr><th scope="col">Found via</th><th scope="col">Applied</th><th scope="col">Progressed to interview</th></tr></thead><tbody>${srcRows}</tbody></table></div></details>`
+    + (unknown.length?`<details class="rt-titles"><summary>${unknown.length} with no source, not counted</summary><ul class="ref-unknown">${unknown.slice().sort((a,b)=>(b.applied||"").localeCompare(a.applied||"")).map(a=>`<li><button type="button" class="linkish" data-open="${esc(a.id)}">${esc(a.role)}${a.company?` at ${esc(a.company)}`:""}</button></li>`).join("")}</ul></details>`:"");
 }
 /* each application lands in one segment: got an interview (whatever happened after), still waiting, or closed without one */
 const SEGS = [["Got an interview",a=>reachedRank(a)>0,"--s-final"],["Waiting to hear",a=>reachedRank(a)===0&&["Applied","In conversation","Keep in touch"].includes(a.status),"--s-applied"],["Closed, no interview",a=>reachedRank(a)===0&&["Rejected","Withdrawn","Inactive"].includes(a.status),"--s-wd"]];
