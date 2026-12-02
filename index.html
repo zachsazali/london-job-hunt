@@ -568,7 +568,7 @@ textarea.todo-text:focus-visible{outline-offset:-2px;background:var(--color-surf
 /* ---------- config ---------- */
 const NOTION = "Notion";
 const DS = "636ebc2a-b03c-4227-9487-cd5a02b45f0d";           // Notion "Applications" data source
-const SQL = `SELECT url, "Role", "Company", "Status", "date:Date applied:start" AS applied, "Next step", "date:Next step date:start" AS next_date, "Salary range", "Location", "Source / board", "Job posting URL", "Notes", "Reached interview", createdTime FROM "collection://${DS}" WHERE "Status" IS NOT NULL`;
+const SQL = `SELECT url, "Role", "Company", "Status", "date:Date applied:start" AS applied, "Next step", "date:Next step date:start" AS next_date, "Salary range", "Location", "Source / board", "Job posting URL", "Hiring manager", "Notes", "Reached interview", createdTime FROM "collection://${DS}" WHERE "Status" IS NOT NULL`;
 /* interview stages: kept in Notion ("Reached interview") so a rejection doesn't erase that you got an interview */
 const ROUNDS = ["No","Recruiter screen","1st round","2nd round","Final round"];
 const roundRank = s=>Math.max(0, ROUNDS.indexOf(s||"No"));
@@ -868,7 +868,7 @@ function renderAll(){ renderAttention(); renderBoard(); renderLeads(); renderSta
 const APP_FIELDS = [
   ["role","Role","text","Role"],["company","Company","text","Company"],["status","Status","status","Status"],["reached","Reached interview","reached","Furthest interview"],
   ["applied","Date applied","date","Date applied"],["next","Next step","text","Next step"],["nextDate","Next step date","date","Next step date"],
-  ["salary","Salary range","text","Salary"],["location","Location","text","Location"],["source","Source / board","source","Found via"],["url","Job posting URL","url","Job ad link"]
+  ["salary","Salary range","text","Salary"],["location","Location","text","Location"],["source","Source / board","source","Found via"],["url","Job posting URL","url","Job ad link"],["hm","Hiring manager","url","Hiring manager"]
 ];
 const SOURCES = ["LinkedIn","Company website","Indeed","Otta","Escape the City","Referral / network","Recruiter outreach","Other"];
 function fieldInput(f, v){
@@ -877,7 +877,7 @@ function fieldInput(f, v){
   if(type==="status") ctl=`<select id="${id}" name="${k}">${STAGES.map(s=>`<option${s.k===v?" selected":""}>${s.k}</option>`).join("")}</select>`;
   else if(type==="reached") ctl=`<select id="${id}" name="${k}"><option value="">Not set</option>${ROUNDS.map(s=>`<option${s===v?" selected":""}>${s}</option>`).join("")}</select>`;
   else if(type==="source") ctl=`<select id="${id}" name="${k}"><option value="">Not set</option>${(v&&!SOURCES.includes(v)?[...SOURCES,v]:SOURCES).map(s=>`<option${s===v?" selected":""}>${esc(s)}</option>`).join("")}</select>`;
-  else ctl=`<input id="${id}" name="${k}" type="${type==="url"?"url":type}" value="${esc(v||"")}"${k==="role"?" required":""}${type==="url"?' inputmode="url" placeholder="https://"':""}>`;
+  else ctl=`<input id="${id}" name="${k}" type="${type==="url"?"url":type}" value="${esc(v||"")}"${k==="role"?" required":""}${type==="url"?` inputmode="url" placeholder="${k==="hm"?"Paste their LinkedIn profile link":"https://"}"`:""}>`;
   return `<label for="${id}">${label}</label>${ctl}`;
 }
 function propsFor(vals, only){
@@ -893,7 +893,7 @@ function propsFor(vals, only){
 }
 function openApp(id, prefill){
   const isNew = id==="__new__";
-  const a = isNew ? {id:"",role:"",company:"",status:"To apply",applied:"",next:"",nextDate:"",salary:"",location:"",source:"",url:"",...(prefill||{})} : (apps||[]).find(x=>x.id===id);
+  const a = isNew ? {id:"",role:"",company:"",status:"To apply",applied:"",next:"",nextDate:"",salary:"",location:"",source:"",url:"",hm:"",...(prefill||{})} : (apps||[]).find(x=>x.id===id);
   if(!a) return;
   const p=isNew?[]:prepFor(a); const n=isNew?null:attention(a);
   $("#sheet").innerHTML=`<div class="row1">${isNew&&!a.company?"":logo(a.company,true)}<div><h2>${isNew?(prefill?"Check and add":"New application"):esc(a.role)}</h2>${isNew&&prefill&&prefill.note?`<div class="co wrap">${esc(prefill.note)}</div>`:""}${isNew?"":`<div class="co">${esc(a.company||"No company")}${a.applied?`, applied ${fmtD(a.applied)} (${ago(a.applied)})`:""}</div>`}</div></div>
@@ -901,7 +901,7 @@ function openApp(id, prefill){
     <form class="app-form" id="appForm" novalidate>
       ${APP_FIELDS.map(f=>fieldInput(f,a[f[0]])).join("")}
       <p class="form-msg" id="appMsg" role="status"></p>
-      <div class="row-acts full"><button class="btn primary" type="submit" id="appSave">${isNew?"Add to Notion":"Save to Notion"}</button>${a.url?`<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">Open job ad</a>`:""}</div>
+      <div class="row-acts full"><button class="btn primary" type="submit" id="appSave">${isNew?"Add to Notion":"Save to Notion"}</button>${a.url?`<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">Open job ad</a>`:""}${a.hm?`<a class="btn" href="${esc(a.hm)}" target="_blank" rel="noopener">Open hiring manager</a>`:""}</div>
     </form>
     ${isNew?"":`<section class="notes-box"><div class="notes-hd"><h3 class="sec-h">Notes</h3><span class="hint num" id="notesCount"></span></div><textarea id="appNotes" rows="6" maxlength="2000" placeholder="Reminders and points to remember: who you spoke to, what they asked, what to follow up on" aria-label="Notes for this application">${esc(a.notes||"")}</textarea><div class="row-acts"><button class="btn" type="button" id="notesStamp">Add today’s date</button><button class="btn" type="button" id="notesSave">Save notes</button><span class="hint" id="notesMsg" role="status">${a.notes?"Saved in Notion":""}</span></div></section>`}
     ${p.length?`<div class="prep-list"><h3 class="sec-h">Interview prep</h3>${p.map(x=>`<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("")}</div>`:""}
@@ -946,6 +946,7 @@ async function saveApp(a, isNew){
   const imp=impliedRound(vals.status); if(imp && roundRank(imp)>roundRank(vals.reached)) vals.reached=imp;   // Interviewing / Final stage records the interview
   if(!(vals.role||"").trim()){ msg.textContent="Add a role title first."; $("#f-role").focus(); return }
   if(vals.url && !/^https?:\/\//.test(vals.url.trim())){ msg.textContent="The job ad link needs to start with https://"; $("#f-url").focus(); return }
+  if(vals.hm && !/^https?:\/\//.test(vals.hm.trim())){ if(/^(www\.|linkedin\.com)/i.test(vals.hm.trim())) vals.hm="https://"+vals.hm.trim(); else { msg.textContent="The hiring manager link needs to start with https://"; $("#f-hm").focus(); return } }
   const changed=new Set(APP_FIELDS.map(f=>f[0]).filter(k=>(vals[k]||"").trim()!==(a[k]||"")));
   if(!isNew && !changed.size){ msg.textContent="Nothing changed."; return }
   if(!mcp){ msg.textContent="Open this page on claude.ai to save to Notion."; return }
@@ -976,7 +977,7 @@ function ingest(payload){
   const rows=p&&(p.results||p.rows); if(!Array.isArray(rows)) return false;
   apps=rows.map(r=>({id:String(r.url||"").split("/").pop(),role:r.Role||"Untitled",company:r.Company||"",status:r.Status,applied:(r.applied||"").slice(0,10),
     next:r["Next step"]||"",nextDate:(r.next_date||"").slice(0,10),salary:r["Salary range"]||"",location:r.Location||"",source:r["Source / board"]||"",
-    url:/^https?:/.test(r["Job posting URL"]||"")?r["Job posting URL"]:"",created:(r.createdTime||"").slice(0,10),notes:r.Notes||"",reached:r["Reached interview"]||""}));
+    url:/^https?:/.test(r["Job posting URL"]||"")?r["Job posting URL"]:"",created:(r.createdTime||"").slice(0,10),notes:r.Notes||"",reached:r["Reached interview"]||"",hm:/^https?:/.test(r["Hiring manager"]||"")?r["Hiring manager"]:""}));
   return true;
 }
 function setSync(state,txt){ $("#dot").className="dot"+(state?" "+state:""); $("#syncTxt").textContent=txt }
