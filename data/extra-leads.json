@@ -1,9 +1,9 @@
 {
     "note":  "Roles gathered from job boards without an agent page (Escape the City, Welcome to the Jungle, Intelligent People). Each daily run replaces the list for any source it scanned. src: etc | wttj | ip.",
     "scanned":  {
-                    "ip":  "2026-12-01",
-                    "wttj":  "2026-12-01",
-                    "etc":  "2026-12-01"
+                    "ip":  "2026-12-02",
+                    "wttj":  "2026-12-02",
+                    "etc":  "2026-12-02"
                 },
     "leads":  [
                   {
@@ -233,23 +233,6 @@
                   {
                       "src":  "wttj",
                       "family":  "Customer Success",
-                      "title":  "Customer Success Manager",
-                      "company":  "monday.com",
-                      "fit":  "Core",
-                      "industry":  "Work management SaaS",
-                      "location":  "London",
-                      "mode":  "Not specified",
-                      "salary":  "",
-                      "url":  "https://www.welcometothejungle.com/en/companies/monday-com/jobs/customer-success-manager_london_cm32yksn",
-                      "flags":  [
-                                    "Posted over a month ago"
-                                ],
-                      "added":  "2026-11-27",
-                      "posted":  "2026-10-10"
-                  },
-                  {
-                      "src":  "wttj",
-                      "family":  "Customer Success",
                       "title":  "Enterprise Customer Success Manager",
                       "company":  "Gain",
                       "fit":  "Core",
@@ -298,23 +281,6 @@
                                     "Check whether it is a sales-quota role"
                                 ],
                       "added":  "2026-11-28"
-                  },
-                  {
-                      "src":  "wttj",
-                      "family":  "Account Management",
-                      "title":  "Account Manager",
-                      "company":  "Beam",
-                      "fit":  "Core",
-                      "industry":  "Welfare services tech for social good",
-                      "location":  "London",
-                      "mode":  "Hybrid",
-                      "salary":  "£45–60k",
-                      "url":  "https://www.welcometothejungle.com/en/companies/beam-1/jobs/customer-success-manager_london",
-                      "flags":  [
-                                    "Link slug says customer success manager"
-                                ],
-                      "added":  "2026-11-22",
-                      "posted":  "2026-10-17"
                   },
                   {
                       "src":  "wttj",
@@ -523,24 +489,6 @@
                       "url":  "https://www.escapethecity.org/opportunity/62302-account-manager-motor-finance-at-tandem"
                   },
                   {
-                      "posted":  "",
-                      "salary":  "",
-                      "flags":  [
-                                    "Dealer-facing: may lean towards sales",
-                                    "Fully remote"
-                                ],
-                      "added":  "2026-11-25",
-                      "src":  "etc",
-                      "family":  "Account Management",
-                      "title":  "Account Manager (Motor Finance – Dealers)",
-                      "company":  "Tandem",
-                      "fit":  "Adjacent",
-                      "industry":  "Green digital bank (motor finance)",
-                      "location":  "UK remote",
-                      "mode":  "Remote",
-                      "url":  "https://www.escapethecity.org/opportunity/62302-account-manager-motor-finance-%E2%80%93-dealers-at-tandem"
-                  },
-                  {
                       "src":  "etc",
                       "family":  "Product",
                       "title":  "Product Manager – Score",
@@ -657,6 +605,77 @@
                       "location":  "London",
                       "mode":  "Not stated",
                       "url":  "https://www.escapethecity.org/opportunity/61230-product-marketing-manager-at-humaans"
+                  },
+                  {
+                      "src":  "wttj",
+                      "family":  "Customer Success",
+                      "title":  "Customer Success Associate",
+                      "company":  "Flock",
+                      "fit":  "Adjacent",
+                      "industry":  "Insurtech (connected fleet and motor insurance)",
+                      "location":  "London",
+                      "mode":  "A few days home",
+                      "salary":  "",
+                      "posted":  "",
+                      "url":  "https://www.welcometothejungle.com/en/companies/flock/jobs/customer-success-associate_london_zr2dx56f",
+                      "flags":  [
+                                    "Associate title: pay may sit below £45k",
+                                    "Posting date not captured"
+                                ],
+                      "added":  "2026-12-02"
+                  },
+                  {
+                      "src":  "wttj",
+                      "family":  "Account Management",
+                      "title":  "Client Delivery Manager",
+                      "company":  "Eventogy",
+                      "fit":  "Core",
+                      "industry":  "Event-tech SaaS",
+                      "location":  "London",
+                      "mode":  "Occasional remote",
+                      "salary":  "£50,000–£60,000",
+                      "posted":  "2026-12-02",
+                      "url":  "https://www.welcometothejungle.com/en/companies/eventogy/jobs/client-delivery-manager_london_fjuzabme",
+                      "flags":  [
+                                    "Small team (~20)",
+                                    "Mostly office-based"
+                                ],
+                      "added":  "2026-12-02"
+                  },
+                  {
+                      "src":  "etc",
+                      "family":  "Customer Success",
+                      "title":  "Scaled Customer Success Manager",
+                      "company":  "Legl",
+                      "fit":  "Core",
+                      "industry":  "Legal-tech SaaS (client onboarding and payments for law firms)",
+                      "location":  "London (High Holborn)",
+                      "mode":  "",
+                      "salary":  "",
+                      "posted":  "2026-12-02",
+                      "url":  "https://www.escapethecity.org/opportunity/62620-scaled-customer-success-manager-at-legl",
+                      "flags":  [
+                                    "New on Escape the City"
+                                ],
+                      "added":  "2026-12-02"
+                  },
+                  {
+                      "src":  "etc",
+                      "family":  "Account Management",
+                      "title":  "National Account Manager – UK",
+                      "company":  "Beyond Meat",
+                      "fit":  "Outside",
+                      "industry":  "Plant-based food (FMCG)",
+                      "location":  "UK remote",
+                      "mode":  "Remote",
+                      "salary":  "~£55,000 (Esc estimate)",
+                      "posted":  "2026-12-02",
+                      "url":  "https://www.escapethecity.org/opportunity/62636-national-account-manager---uk-at-beyond-meat",
+                      "flags":  [
+                                    "FMCG retailer key-account role: check whether grocery sales experience is essential",
+                                    "Salary is an Escape the City estimate"
+                                ],
+                      "added":  "2026-12-02"
                   }
               ]
 }

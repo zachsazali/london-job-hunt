@@ -181,7 +181,7 @@
     "Trading 212":  "trading212.com",
     "Clarivate":  "clarivate.com",
     "Tradeweb":  "tradeweb.com",
-    "L'Oréal":  "loreal.com",
+    "L\u0027Oréal":  "loreal.com",
     "Acturis":  "acturis.com",
     "ASOS":  "asos.com",
     "NatWest Group":  "natwestgroup.com",
@@ -192,7 +192,7 @@
     "Eaton":  "eaton.com",
     "Cato Networks":  "catonetworks.com",
     "Department for Work and Pensions":  "gov.uk",
-    "Ministry of Housing, Communities & Local Government":  "gov.uk",
+    "Ministry of Housing, Communities \u0026 Local Government":  "gov.uk",
     "Ofgem":  "ofgem.gov.uk",
     "Government Digital Service":  "gov.uk",
     "Government Legal Department":  "gov.uk",
@@ -208,7 +208,11 @@
     "Thames21":  "thames21.org.uk",
     "Competition and Markets Authority":  "gov.uk",
     "Office of the Public Guardian":  "gov.uk",
-    "HM Revenue & Customs":  "gov.uk",
+    "HM Revenue \u0026 Customs":  "gov.uk",
     "Office for National Statistics":  "ons.gov.uk",
-    "Fora":  "foraspace.com"
+    "Fora":  "foraspace.com",
+    "Legl":  "legl.com",
+    "Beyond Meat":  "beyondmeat.com",
+    "Flock":  "flockcover.com",
+    "Eventogy":  "eventogy.com"
 }
