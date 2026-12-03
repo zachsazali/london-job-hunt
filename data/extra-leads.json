@@ -1,9 +1,9 @@
-{
+﻿{
     "note":  "Roles gathered from job boards without an agent page (Escape the City, Welcome to the Jungle, Intelligent People). Each daily run replaces the list for any source it scanned. src: etc | wttj | ip.",
     "scanned":  {
-                    "ip":  "2026-12-02",
-                    "wttj":  "2026-12-02",
-                    "etc":  "2026-12-02"
+                    "ip":  "2026-12-03",
+                    "wttj":  "2026-12-03",
+                    "etc":  "2026-12-03"
                 },
     "leads":  [
                   {
@@ -75,23 +75,6 @@
                                 ],
                       "added":  "2026-11-23",
                       "posted":  "2026-10-30"
-                  },
-                  {
-                      "src":  "wttj",
-                      "family":  "Customer Success",
-                      "title":  "Customer Success Manager",
-                      "company":  "Seccl",
-                      "fit":  "Adjacent",
-                      "industry":  "Embedded investment platform (fintech)",
-                      "location":  "London",
-                      "mode":  "Hybrid (a few days home)",
-                      "salary":  "£45,000–£60,000",
-                      "posted":  "2026-11-27",
-                      "url":  "https://www.welcometothejungle.com/en/companies/seccl/jobs/customer-success-manager_london_demzbvbr",
-                      "flags":  [
-                                    "Also on the CS agent board"
-                                ],
-                      "added":  "2026-11-28"
                   },
                   {
                       "src":  "wttj",
@@ -676,6 +659,24 @@
                                     "Salary is an Escape the City estimate"
                                 ],
                       "added":  "2026-12-02"
+                  },
+                  {
+                      "src":  "wttj",
+                      "family":  "Customer Success",
+                      "title":  "Customer Success Engineer (UK)",
+                      "company":  "Insycle",
+                      "fit":  "Core",
+                      "industry":  "Customer data management SaaS (CRM data cleaning)",
+                      "location":  "London / UK",
+                      "mode":  "Fully remote",
+                      "salary":  "£55,000–£65,000",
+                      "posted":  "2026-12-03",
+                      "url":  "https://www.welcometothejungle.com/en/companies/insycle/jobs/customer-success-engineer-united-kingdom_london_4fuexyws",
+                      "flags":  [
+                                    "Technical CS role: check hands-on CRM/data skills asked",
+                                    "Fully remote"
+                                ],
+                      "added":  "2026-12-03"
                   }
               ]
 }
