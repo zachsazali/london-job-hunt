@@ -442,6 +442,22 @@ textarea.todo-text:focus-visible{outline-offset:-2px;background:var(--color-surf
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}}
 .comp .why{font-size:var(--text-sm);color:var(--color-ink-2)}
 .lead .ft{align-self:start}
+/* journey sankey */
+.sk-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sk{display:block;width:100%;min-width:760px;height:auto;font-size:15px}
+.sk-l{opacity:.32;transition:opacity var(--dur-short) var(--ease-out)}
+.sk-l:hover{opacity:.55}
+.sk-l.dim{opacity:.06}
+.sk-n{cursor:pointer;outline:none}
+.sk-n text{fill:var(--color-ink);paint-order:stroke;stroke:var(--color-surface);stroke-width:5px;stroke-linejoin:round}
+.sk-n .sk-lab{font-weight:600}
+.sk-n .sk-num{fill:var(--color-muted);font-variant-numeric:tabular-nums}
+.sk-n.dim{opacity:.35}
+.sk-n.on rect:first-child,.sk-n:focus-visible rect:first-child{stroke:var(--color-ink);stroke-width:2}
+.sk-n:hover .sk-lab{text-decoration:underline}
+.sk-pick:empty{display:none}
+.sk-pick{border-top:var(--rule-hair) solid var(--color-rule);padding-top:var(--space-sm)}
+.sk-pick-hd{display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm)}
 </style>
 
 <div class="shell">
@@ -453,6 +469,7 @@ textarea.todo-text:focus-visible{outline-offset:-2px;background:var(--color-surf
     <a href="#finder" data-view="finder" title="Job finder"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span class="lbl">Job finder</span><span class="n num" id="nFinder"></span></a>
     <a href="#companies" data-view="companies" title="Companies"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l6-3v15M10 20V10l10 3v7M3 20h18"/></svg><span class="lbl">Companies</span></a>
     <a href="#stats" data-view="stats" title="Stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg><span class="lbl">Stats</span></a>
+    <a href="#journey" data-view="journey" title="Journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c7 0 8 12 18 12M3 12c6 0 9 0 18 0M3 18c7 0 8-12 18-12"/></svg><span class="lbl">Journey</span></a>
   </nav>
   <div class="foot">
     <div class="sync"><span class="dot" id="dot"></span><span id="syncTxt">Connecting to Notion…</span></div>
@@ -555,6 +572,16 @@ textarea.todo-text:focus-visible{outline-offset:-2px;background:var(--color-surf
       <div class="panel wide ref"><h2 class="sec-h">Referral/Network vs Others</h2><div id="refCmp" class="ref-cmp"></div><div id="refMore"></div></div>
       <div class="panel wide iv"><div class="iv-a"><h2 class="sec-h">Interview hit rate</h2><p class="hint">Counts every interview you got, including ones that later ended in a rejection, a withdrawal or silence.</p><div id="ivFunnel" class="stack"></div></div><div class="iv-b"><h3 class="sec-h">Roles that got an interview</h3><div id="ivList" class="iv-wrap"></div></div></div>
       <div class="panel wide"><div class="rt-hd"><h2 class="sec-h">Roles applied for, by type</h2><div class="rt-legend" id="rtLegend"></div></div><div id="tracks" class="rt"></div><p class="note" id="rtNote"></p></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-journey" hidden>
+    <div class="pagehd"><h2>Journey</h2><p id="jSub">Every application, from where you found it to how it ended</p></div>
+    <div class="kpis" id="jKpis"></div>
+    <div class="panel">
+      <div class="sk-wrap" id="jSankey"><div class="empty">Loading your applications from Notion…</div></div>
+      <p class="hint">Select any block to see the jobs in it.</p>
+      <div id="jPick" class="sk-pick" aria-live="polite"></div>
     </div>
   </section>
 </main>
@@ -693,7 +720,7 @@ function attention(a){
 }
 
 /* ---------- views / routing ---------- */
-const VIEWS=["board","todos","finder","companies","stats"];
+const VIEWS=["board","todos","finder","companies","stats","journey"];
 function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"board";
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
@@ -861,7 +888,80 @@ function renderRoleTypes(sent){
   $("#rtNote").textContent=`Sorted by the job title in Notion. Counts every application except “To apply” (${toApply} waiting)${skipped?`; ${skipped} tracker entr${skipped>1?"ies":"y"} that aren’t jobs (job-board sign-ups and notes) are left out`:""}.`;
 }
 
-function renderAll(){ renderAttention(); renderBoard(); renderLeads(); renderStats(); renderTodos() }
+function renderAll(){ renderAttention(); renderBoard(); renderLeads(); renderStats(); renderJourney(); renderTodos() }
+
+/* ---------- journey: a Sankey of every application ---------- */
+/* columns: where it came from, applied, interview or not, final round or not, how it ended */
+const J_SRC = [["LinkedIn",/linkedin/i,"--src-li"],["Company website",/company website/i,"--src-pub"],["Referral / network",/referral|network/i,"--s-kit"],["Recruiters",/recruit|timberseed/i,"--src-pm"],["Other / not recorded",/./,"--s-inact"]];
+const jSrc = a=>(J_SRC.find(([,re])=>re.test(a.source||"-"))||J_SRC[4])[0];
+const J_END = {Offer:["Offer","--s-offer"],Rejected:["Rejected","--s-rej"],Withdrawn:["Withdrew","--s-wd"],Inactive:["No reply","--s-inact"],"Keep in touch":["Keep in touch","--s-kit"]};
+const jEnd = (a,stage)=>{ const e=J_END[a.status]; if(e) return [stage+":"+e[0], a.status==="Inactive"&&stage!=="cv"?"Went quiet":e[0], e[1]]; return [stage+":open", stage==="cv"?"Still waiting":"Still in process", "--s-conv"] };
+let jSel = null;
+function journeyGraph(){
+  const real=(apps||[]).filter(a=>a.status!=="To apply"&&roleTheme(a.role));
+  const nodes=new Map(), links=new Map();
+  const node=(id,label,col,color,order)=>{ if(!nodes.has(id)) nodes.set(id,{id,label,col,color,order,items:[]}); return nodes.get(id) };
+  const flow=(a,b,x)=>{ const k=a.id+">"+b.id; if(!links.has(k)) links.set(k,{s:a,t:b,items:[]}); links.get(k).items.push(x) };
+  const hub=node("applied","Applied",1,"--s-applied",0);
+  for(const a of real){
+    const path=[], s=J_SRC.findIndex(x=>x[0]===jSrc(a));
+    path.push(node("src:"+jSrc(a), jSrc(a), 0, J_SRC[s][2], s), hub);
+    const r=reachedRank(a), END_ORDER=["Offer","Rejected","Withdrawn","Keep in touch","Inactive"];
+    const endNode=(stage,col)=>{ const [id,label,color]=jEnd(a,stage); const o=END_ORDER.indexOf(a.status); return node(id,label,col,color,1+(o<0?9:o)) };
+    if(r<1) path.push(endNode("cv",2));
+    else {
+      path.push(node("iv","Interviewed",2,"--s-int",0));
+      if(r<4) path.push(endNode("iv",3));
+      else path.push(node("final","Final round",3,"--s-final",0), endNode("final",4));
+    }
+    path.forEach(n=>n.items.push(a));
+    for(let i=1;i<path.length;i++) flow(path[i-1],path[i],a);
+  }
+  return {real, nodes:[...nodes.values()], links:[...links.values()]};
+}
+function renderJourney(){
+  const box=$("#jSankey"); if(!box) return;
+  if(!apps){ box.innerHTML='<div class="empty">Loading your applications from Notion…</div>'; return }
+  const {real,nodes,links}=journeyGraph();
+  if(!real.length){ box.innerHTML='<div class="empty">No applications yet.</div>'; $("#jKpis").innerHTML=""; return }
+  const offers=real.filter(a=>a.status==="Offer"), iv=real.filter(a=>reachedRank(a)>0).length, fin=real.filter(a=>reachedRank(a)>=4).length;
+  const first=real.map(a=>a.applied).filter(Boolean).sort()[0];
+  $("#jSub").textContent = offers.length ? `Offer: ${offers.map(a=>`${a.role} at ${a.company}`).join(", ")}${first?`, ${-dayDiff(first)} days after your first application on ${fmtD(first)}`:""}` : "Every application, from where you found it to how it ended";
+  $("#jKpis").innerHTML=[[real.length,"Applications"],[iv,`Interviews (${Math.round(iv/real.length*100)}%)`],[fin,"Final rounds"],[offers.length,offers.length===1?"Offer":"Offers"]].map(([n,l])=>`<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join("");
+
+  // layout
+  const W=1000, NW=14, GAP=22, TOP=10, COLX=[0,210,420,630,820], H=440;
+  const cols=[0,1,2,3,4].map(c=>nodes.filter(n=>n.col===c).sort((a,b)=>a.order-b.order||b.items.length-a.items.length));
+  const k=Math.min(...cols.filter(c=>c.length).map(c=>(H-TOP*2-GAP*(c.length-1))/c.reduce((s,n)=>s+n.items.length,0)));
+  cols.forEach((c,ci)=>{
+    const parent = ci===3 ? nodes.find(n=>n.id==="iv") : ci===4 ? nodes.find(n=>n.id==="final") : null;
+    let y = parent ? parent.y : TOP;
+    if(ci===1){ const span=cols[0].reduce((s,n)=>s+n.items.length*k,0)+GAP*(cols[0].length-1); y=TOP+(span-c[0].items.length*k)/2 }
+    if(ci===2){ const tot=c.reduce((s,n)=>s+n.items.length*k,0)+GAP*(c.length-1); y=Math.max(TOP, hubY() + (nodes.find(n=>n.id==="applied").h - tot)/2) }
+    c.forEach(n=>{ n.x=COLX[ci]; n.h=Math.max(3,n.items.length*k); n.y=y; y+=n.h+GAP; n.so=0; n.to=0 });
+  });
+  function hubY(){ return nodes.find(n=>n.id==="applied").y }
+  const Hn=Math.max(...nodes.map(n=>n.y+n.h))+TOP;
+  [...links].sort((a,b)=>a.s.y-b.s.y).forEach(l=>{ l.ty=l.t.y+l.t.to; l.t.to+=l.items.length*k });   // into a block: top sources first
+  [...links].sort((a,b)=>a.t.y-b.t.y).forEach(l=>{ l.sy=l.s.y+l.s.so; l.s.so+=l.items.length*k });   // out of a block: top targets first
+  const band=l=>{ const w=l.items.length*k, x0=l.s.x+NW, x1=l.t.x, m=(x0+x1)/2;
+    return `M${x0},${l.sy}C${m},${l.sy} ${m},${l.ty} ${x1},${l.ty}L${x1},${l.ty+w}C${m},${l.ty+w} ${m},${l.sy+w} ${x0},${l.sy+w}Z` };
+  const sel=jSel&&nodes.find(n=>n.id===jSel), selIds=new Set(sel?sel.items.map(a=>a.id):[]);
+  if(jSel&&!sel) jSel=null;
+  let svg=`<svg class="sk" viewBox="0 0 ${W+170} ${Hn}" role="img" aria-label="Sankey diagram of ${real.length} applications: ${iv} reached an interview, ${fin} a final round, ${offers.length} an offer">`;
+  links.forEach(l=>{ const on=!sel||l.items.some(a=>selIds.has(a.id));
+    svg+=`<path class="sk-l${on?"":" dim"}" d="${band(l)}" fill="var(${l.t.color})"><title>${esc(l.s.label)} to ${esc(l.t.label)}: ${l.items.length}</title></path>` });
+  nodes.forEach(n=>{ const on=!sel||n.items.some(a=>selIds.has(a.id));
+    svg+=`<g class="sk-n${on?"":" dim"}${sel===n?" on":""}" data-node="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(n.label)}, ${n.items.length}"><rect x="${n.x}" y="${n.y}" width="${NW}" height="${n.h}" rx="2" fill="var(${n.color})"/><rect class="hit" x="${n.x-4}" y="${n.y-4}" width="${NW+150}" height="${n.h+8}" fill="transparent"/>`
+      + `<text x="${n.x+NW+8}" y="${n.y+n.h/2}" dominant-baseline="middle"><tspan class="sk-lab">${esc(n.label)}</tspan><tspan class="sk-num" dx="6">${n.items.length}</tspan></text></g>` });
+  box.innerHTML=svg+"</svg>";
+  const pick=$("#jPick");
+  if(sel){ const xs=sel.items.slice().sort((a,b)=>(b.applied||"").localeCompare(a.applied||""));
+    pick.innerHTML=`<div class="sk-pick-hd"><h3>${esc(sel.label)} <span class="note num">${xs.length}</span></h3><button class="btn sm" type="button" id="jClear">Show all</button></div><ul class="ref-unknown">${xs.map(a=>`<li><button type="button" class="linkish" data-open="${esc(a.id)}">${esc(a.role)}${a.company?` at ${esc(a.company)}`:""}</button></li>`).join("")}</ul>`;
+    $("#jClear").onclick=()=>{ jSel=null; renderJourney() };
+  } else pick.innerHTML="";
+}
+function jPickNode(id){ jSel = jSel===id ? null : id; renderJourney() }
 
 /* ---------- drawer ---------- */
 /* Editable fields: page key, Notion property, input type */
@@ -1650,6 +1750,9 @@ $("#refresh").onclick=()=>{ loadOnce(); if(mcp) mcp.invalidate(NOTION,"notion-qu
 $("#newApp").onclick=()=>openApp("__new__");
 $("#ivList").addEventListener("click",e=>{ const r=e.target.closest("[data-open]"); if(r) openApp(r.dataset.open) });
 $("#refMore").addEventListener("click",e=>{ const r=e.target.closest("[data-open]"); if(r) openApp(r.dataset.open) });
+$("#jPick").addEventListener("click",e=>{ const r=e.target.closest("[data-open]"); if(r) openApp(r.dataset.open) });
+$("#jSankey").addEventListener("click",e=>{ const g=e.target.closest("[data-node]"); if(g) jPickNode(g.dataset.node) });
+$("#jSankey").addEventListener("keydown",e=>{ const g=e.target.closest("[data-node]"); if(g&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); jPickNode(g.dataset.node); const f=$(`#jSankey [data-node="${CSS.escape(g.dataset.node)}"]`); if(f) f.focus() } });
 $("#ivList").addEventListener("keydown",e=>{ const r=e.target.closest("[data-open]"); if(r&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); openApp(r.dataset.open) } });
 $("#leads").addEventListener("click",e=>{
   const b=e.target.closest("[data-track]"); if(b){ trackLead(+b.dataset.track,b); return }
