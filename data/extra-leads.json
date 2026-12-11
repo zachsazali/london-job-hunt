@@ -1,9 +1,9 @@
 {
     "note": "Roles gathered from job boards without an agent page (Escape the City, Welcome to the Jungle, Intelligent People). Each daily run replaces the list for any source it scanned. src: etc | wttj | ip.",
     "scanned": {
-        "ip": "2026-12-10",
-        "wttj": "2026-12-10",
-        "etc": "2026-12-10"
+        "ip": "2026-12-11",
+        "wttj": "2026-12-11",
+        "etc": "2026-12-11"
     },
     "leads": [
         {
@@ -23,6 +23,21 @@
                 "Top of range above £70k"
             ],
             "added": "2026-11-22"
+        },
+        {
+            "src": "wttj",
+            "family": "Customer Success",
+            "title": "Customer Success Manager",
+            "company": "Powtoon",
+            "fit": "Core",
+            "industry": "Video and visual communication platform (SaaS)",
+            "location": "London",
+            "mode": "Occasional remote",
+            "salary": "",
+            "posted": "2026-12-09",
+            "url": "https://www.welcometothejungle.com/en/companies/powtoon/jobs/customer-success-manager_london_2eqig7lv",
+            "flags": [],
+            "added": "2026-12-10"
         },
         {
             "src": "wttj",
@@ -62,6 +77,21 @@
         {
             "src": "wttj",
             "family": "Customer Success",
+            "title": "Mid Market Customer Success Manager",
+            "company": "Global-e",
+            "fit": "Core",
+            "industry": "Cross-border ecommerce platform",
+            "location": "London",
+            "mode": "Occasional remote",
+            "salary": "",
+            "posted": "2026-12-11",
+            "url": "https://www.welcometothejungle.com/en/companies/global-e/jobs/mid-market-customer-success-manager_london_cocvi2ou",
+            "flags": [],
+            "added": "2026-12-11"
+        },
+        {
+            "src": "wttj",
+            "family": "Customer Success",
             "title": "Customer Success Manager (UK)",
             "company": "OneStock",
             "fit": "Core",
@@ -79,39 +109,36 @@
         {
             "src": "wttj",
             "family": "Customer Success",
-            "title": "Associate Customer Success Engineer",
-            "company": "Insycle",
+            "title": "Customer Success Partner",
+            "company": "Financial Times",
             "fit": "Core",
-            "industry": "CRM data management SaaS",
-            "location": "London / UK",
-            "mode": "Fully remote",
-            "salary": "£45,000–£55,000",
-            "posted": "2026-12-04",
-            "url": "https://www.welcometothejungle.com/en/companies/insycle/jobs/associate-customer-success-engineer_london_62vamlew",
+            "industry": "News media (B2B subscriptions)",
+            "location": "London",
+            "mode": "On-site",
+            "salary": "",
+            "posted": "2026-12-05",
+            "url": "https://www.welcometothejungle.com/en/companies/the-financial-times/jobs/customer-success-partner_london_46bfrwjc",
             "flags": [
-                "Technical CS role",
-                "Fully remote",
-                "Band overlaps: top end £55k"
+                "No remote"
             ],
-            "added": "2026-12-07"
+            "added": "2026-12-10"
         },
         {
             "src": "wttj",
             "family": "Customer Success",
-            "title": "Customer Success Engineer (UK)",
-            "company": "Insycle",
-            "fit": "Core",
-            "industry": "Customer data management SaaS (CRM data cleaning)",
-            "location": "London / UK",
-            "mode": "Fully remote",
-            "salary": "£55,000–£65,000",
-            "posted": "2026-12-03",
-            "url": "https://www.welcometothejungle.com/en/companies/insycle/jobs/customer-success-engineer-united-kingdom_london_4fuexyws",
+            "title": "Customer Success Manager",
+            "company": "Semperis",
+            "fit": "Adjacent",
+            "industry": "Identity / cybersecurity software",
+            "location": "London",
+            "mode": "Occasional remote",
+            "salary": "",
+            "posted": "2026-11-22",
+            "url": "https://www.welcometothejungle.com/en/companies/semperis/jobs/customer-success-manager_london_2hbidvrc",
             "flags": [
-                "Technical CS role: check hands-on CRM/data skills asked",
-                "Fully remote"
+                "Cybersecurity product"
             ],
-            "added": "2026-12-03"
+            "added": "2026-12-10"
         },
         {
             "src": "wttj",
@@ -147,6 +174,21 @@
         },
         {
             "src": "wttj",
+            "family": "Account Management",
+            "title": "Customer Success Manager (SMB)",
+            "company": "Hiya",
+            "fit": "Core",
+            "industry": "Call protection / voice tech",
+            "location": "London",
+            "mode": "Remote not specified",
+            "salary": "",
+            "posted": "2026-11-19",
+            "url": "https://www.welcometothejungle.com/en/companies/hiya-1/jobs/account-manager-smb_london_7in5bfv7",
+            "flags": [],
+            "added": "2026-12-10"
+        },
+        {
+            "src": "wttj",
             "family": "Customer Success",
             "title": "Customer Success Manager",
             "company": "Papirfly",
@@ -166,6 +208,23 @@
             "src": "wttj",
             "family": "Customer Success",
             "title": "Customer Success Manager",
+            "company": "Hook",
+            "fit": "Core",
+            "industry": "Tech",
+            "location": "London",
+            "mode": "Hybrid",
+            "salary": "",
+            "posted": "2026-10-01",
+            "url": "https://www.welcometothejungle.com/en/companies/hook-2/jobs/customer-success-manager_london_5ytkllju",
+            "flags": [
+                "Posted over two months ago"
+            ],
+            "added": "2026-12-11"
+        },
+        {
+            "src": "wttj",
+            "family": "Customer Success",
+            "title": "Customer Success Manager",
             "company": "Elliptic",
             "fit": "Adjacent",
             "industry": "Blockchain analytics",
@@ -178,6 +237,23 @@
                 "Also on the CS tracker"
             ],
             "added": "2026-11-23"
+        },
+        {
+            "src": "wttj",
+            "family": "Customer Success",
+            "title": "Customer Success Manager",
+            "company": "monday.com",
+            "fit": "Core",
+            "industry": "Work management SaaS",
+            "location": "London",
+            "mode": "Remote not specified",
+            "salary": "",
+            "posted": "2026-10-10",
+            "url": "https://www.welcometothejungle.com/en/companies/monday-com/jobs/customer-success-manager_london_cm32yksn",
+            "flags": [
+                "Posted Oct"
+            ],
+            "added": "2026-12-10"
         },
         {
             "src": "wttj",
@@ -232,6 +308,23 @@
         },
         {
             "src": "wttj",
+            "family": "Product",
+            "title": "Product Manager",
+            "company": "Catapult Sports",
+            "fit": "Adjacent",
+            "industry": "Sports performance technology",
+            "location": "London",
+            "mode": "Remote not specified",
+            "salary": "",
+            "posted": "2026-12-06",
+            "url": "https://www.welcometothejungle.com/en/companies/catapult-sports/jobs/product-manager_london_7uxwmmie",
+            "flags": [
+                "Sports-tech product; check whether sports background is essential"
+            ],
+            "added": "2026-12-08"
+        },
+        {
+            "src": "wttj",
             "family": "Account Management",
             "title": "Account Manager",
             "company": "Beam",
@@ -250,38 +343,6 @@
         },
         {
             "src": "wttj",
-            "family": "Product",
-            "title": "Product Manager",
-            "company": "Catapult Sports",
-            "fit": "Adjacent",
-            "industry": "Sports performance technology",
-            "location": "London",
-            "mode": "Remote not specified",
-            "salary": "",
-            "posted": "2026-12-06",
-            "url": "https://www.welcometothejungle.com/en/companies/catapult-sports/jobs/product-manager_london_7uxwmmie",
-            "flags": [
-                "Sports-tech product; check whether sports background is essential"
-            ],
-            "added": "2026-12-08"
-        },
-        {
-            "src": "wttj",
-            "family": "Customer Success",
-            "title": "Customer Success Manager",
-            "company": "Powtoon",
-            "fit": "Core",
-            "industry": "Video and visual communication platform (SaaS)",
-            "location": "London",
-            "mode": "Occasional remote",
-            "salary": "",
-            "posted": "2026-12-09",
-            "url": "https://www.welcometothejungle.com/en/companies/powtoon/jobs/customer-success-manager_london_2eqig7lv",
-            "flags": [],
-            "added": "2026-12-10"
-        },
-        {
-            "src": "wttj",
             "family": "Account Management",
             "title": "Account Manager",
             "company": "Powtoon",
@@ -293,72 +354,6 @@
             "posted": "2026-12-09",
             "url": "https://www.welcometothejungle.com/en/companies/powtoon/jobs/account-manager_london_r7w7yzob",
             "flags": [],
-            "added": "2026-12-10"
-        },
-        {
-            "src": "wttj",
-            "family": "Customer Success",
-            "title": "Customer Success Manager",
-            "company": "Semperis",
-            "fit": "Adjacent",
-            "industry": "Identity / cybersecurity software",
-            "location": "London",
-            "mode": "Occasional remote",
-            "salary": "",
-            "posted": "2026-11-22",
-            "url": "https://www.welcometothejungle.com/en/companies/semperis/jobs/customer-success-manager_london_2hbidvrc",
-            "flags": [
-                "Cybersecurity product"
-            ],
-            "added": "2026-12-10"
-        },
-        {
-            "src": "wttj",
-            "family": "Customer Success",
-            "title": "Customer Success Partner",
-            "company": "Financial Times",
-            "fit": "Core",
-            "industry": "News media (B2B subscriptions)",
-            "location": "London",
-            "mode": "On-site",
-            "salary": "",
-            "posted": "2026-12-05",
-            "url": "https://www.welcometothejungle.com/en/companies/the-financial-times/jobs/customer-success-partner_london_46bfrwjc",
-            "flags": [
-                "No remote"
-            ],
-            "added": "2026-12-10"
-        },
-        {
-            "src": "wttj",
-            "family": "Account Management",
-            "title": "Account Manager, SMB",
-            "company": "Hiya",
-            "fit": "Core",
-            "industry": "Call protection / voice tech",
-            "location": "London",
-            "mode": "Remote not specified",
-            "salary": "",
-            "posted": "2026-11-19",
-            "url": "https://www.welcometothejungle.com/en/companies/hiya-1/jobs/account-manager-smb_london_7in5bfv7",
-            "flags": [],
-            "added": "2026-12-10"
-        },
-        {
-            "src": "wttj",
-            "family": "Customer Success",
-            "title": "Customer Success Manager",
-            "company": "monday.com",
-            "fit": "Core",
-            "industry": "Work management SaaS",
-            "location": "London",
-            "mode": "Remote not specified",
-            "salary": "",
-            "posted": "2026-10-10",
-            "url": "https://www.welcometothejungle.com/en/companies/monday-com/jobs/customer-success-manager_london_cm32yksn",
-            "flags": [
-                "Posted Oct"
-            ],
             "added": "2026-12-10"
         },
         {
@@ -380,20 +375,20 @@
         },
         {
             "src": "etc",
-            "family": "Account Management",
-            "title": "Strategic Account Manager",
-            "company": "Beam",
+            "family": "Customer Success",
+            "title": "Customer Success Specialist",
+            "company": "Laka",
             "fit": "Core",
-            "industry": "Tech for good (employment and welfare support)",
-            "location": "United Kingdom",
-            "mode": "Remote (UK)",
+            "industry": "Cycle insurance (insurtech)",
+            "location": "London",
+            "mode": "Remote - Europe",
             "salary": "",
-            "posted": "2026-11-26",
-            "url": "https://www.escapethecity.org/opportunity/62507-strategic-account-manager-at-beam",
+            "posted": "2026-12-06",
+            "url": "https://www.escapethecity.org/opportunity/62979-customer-success-specialist-at-laka",
             "flags": [
-                "Strategic title: check level asked"
+                "Specialist title may sit below £45k"
             ],
-            "added": "2026-11-28"
+            "added": "2026-12-11"
         },
         {
             "src": "etc",
@@ -435,53 +430,103 @@
         {
             "src": "etc",
             "family": "Account Management",
-            "title": "Account Manager",
-            "company": "Thrive Worldwide",
-            "fit": "Adjacent",
-            "industry": "Health, wellbeing and leadership support for humanitarian and social-impact organisations",
-            "location": "London",
-            "mode": "Hybrid: remote / near London",
-            "salary": "",
-            "posted": "2026-11-11",
-            "url": "https://www.escapethecity.org/opportunity/61486-account-manager-at-thrive-worldwide",
+            "title": "Food Service Manager - National Account Manager, UK",
+            "company": "Tony's Chocolonely",
+            "fit": "Outside",
+            "industry": "Ethical chocolate (FMCG)",
+            "location": "Richmond, London",
+            "mode": "Remote - Europe",
+            "salary": "~£46,000 (Esc estimate)",
+            "posted": "2026-12-10",
+            "url": "https://www.escapethecity.org/opportunity/63280-food-service-manager---national-account-manager-uk-at-tonys-chocolonely",
             "flags": [
-                "Social-impact sector"
+                "FMCG sales"
             ],
-            "added": "2026-12-08"
+            "added": "2026-12-10"
         },
         {
             "src": "etc",
-            "family": "Product",
-            "title": "Product Manager – Score",
+            "family": "Account Management",
+            "title": "Technical Account Manager - Data.One",
             "company": "ClearScore",
             "fit": "Adjacent",
-            "industry": "Fintech (credit scores)",
+            "industry": "Fintech (credit data)",
             "location": "London",
             "mode": "Not stated",
             "salary": "",
             "posted": "2026-11-20",
-            "url": "https://www.escapethecity.org/opportunity/62079-product-manager---score-at-clearscore",
+            "url": "https://www.escapethecity.org/opportunity/technical-account-manager---dataone-at-clearscore",
             "flags": [
-                "Mid-level PM title: check product experience asked"
+                "Technical / data-facing"
             ],
-            "added": "2026-11-22"
+            "added": "2026-12-11"
+        },
+        {
+            "src": "etc",
+            "family": "Account Management",
+            "title": "Partnership Account Manager",
+            "company": "Pod Point",
+            "fit": "Core",
+            "industry": "EV charging",
+            "location": "London",
+            "mode": "Not stated",
+            "salary": "",
+            "posted": "2026-11-10",
+            "url": "https://www.escapethecity.org/opportunity/61329-partnership-account-manager-at-pod-point",
+            "flags": [],
+            "added": "2026-12-10"
+        },
+        {
+            "src": "etc",
+            "family": "Account Management",
+            "title": "Technical Account Manager",
+            "company": "Thanks Ben",
+            "fit": "Adjacent",
+            "industry": "Employee benefits platform",
+            "location": "Not captured",
+            "mode": "Not stated",
+            "salary": "",
+            "posted": "2026-11-10",
+            "url": "https://www.escapethecity.org/opportunity/61248-technical-account-manager-at-thanks-ben",
+            "flags": [
+                "Technical AM",
+                "Location not captured"
+            ],
+            "added": "2026-12-10"
+        },
+        {
+            "src": "etc",
+            "family": "Account Management",
+            "title": "Customer Relationship Manager",
+            "company": "Ecotricity",
+            "fit": "Outside",
+            "industry": "Green energy",
+            "location": "UK remote",
+            "mode": "Remote - UK",
+            "salary": "~£29,000 (Esc estimate)",
+            "posted": "2026-12-06",
+            "url": "https://www.escapethecity.org/opportunity/62986-customer-relationship-manager-at-ecotricity",
+            "flags": [
+                "Salary estimate well below range"
+            ],
+            "added": "2026-12-11"
         },
         {
             "src": "etc",
             "family": "Product",
-            "title": "Product Manager",
-            "company": "Thanks Ben",
-            "fit": "Core",
-            "industry": "Employee recognition and rewards SaaS",
+            "title": "Legal Product Manager",
+            "company": "Legatics",
+            "fit": "Adjacent",
+            "industry": "Legal tech SaaS",
             "location": "London",
             "mode": "Not stated",
             "salary": "",
-            "posted": "2026-11-19",
-            "url": "https://www.escapethecity.org/opportunity/62114-product-manager-at-thanks-ben",
+            "posted": "2026-12-10",
+            "url": "https://www.escapethecity.org/opportunity/63214-legal-product-manager-at-legatics",
             "flags": [
-                "Mid-level PM title: check product experience asked"
+                "Legal background likely expected"
             ],
-            "added": "2026-11-23"
+            "added": "2026-12-10"
         },
         {
             "src": "etc",
@@ -520,19 +565,53 @@
         {
             "src": "etc",
             "family": "Product",
-            "title": "Legal Product Manager",
-            "company": "Legatics",
+            "title": "Work in Product? (talent pool)",
+            "company": "Numan",
             "fit": "Adjacent",
-            "industry": "Legal tech SaaS",
+            "industry": "Men's health platform",
             "location": "London",
             "mode": "Not stated",
             "salary": "",
-            "posted": "2026-12-10",
-            "url": "https://www.escapethecity.org/opportunity/63214-legal-product-manager-at-legatics",
+            "posted": "2026-11-26",
+            "url": "https://www.escapethecity.org/opportunity/62580-work-in-product-we-want-to-hear-from-you-at-numan",
             "flags": [
-                "Legal background likely expected"
+                "Talent pool, not a live vacancy"
             ],
             "added": "2026-12-10"
+        },
+        {
+            "src": "etc",
+            "family": "Product",
+            "title": "Product Manager – Score",
+            "company": "ClearScore",
+            "fit": "Adjacent",
+            "industry": "Fintech (credit scores)",
+            "location": "London",
+            "mode": "Not stated",
+            "salary": "",
+            "posted": "2026-11-20",
+            "url": "https://www.escapethecity.org/opportunity/62079-product-manager---score-at-clearscore",
+            "flags": [
+                "Mid-level PM title: check product experience asked"
+            ],
+            "added": "2026-11-22"
+        },
+        {
+            "src": "etc",
+            "family": "Product",
+            "title": "Product Manager",
+            "company": "Thanks Ben",
+            "fit": "Core",
+            "industry": "Employee recognition and rewards SaaS",
+            "location": "London",
+            "mode": "Not stated",
+            "salary": "",
+            "posted": "2026-11-19",
+            "url": "https://www.escapethecity.org/opportunity/62114-product-manager-at-thanks-ben",
+            "flags": [
+                "Mid-level PM title: check product experience asked"
+            ],
+            "added": "2026-11-23"
         },
         {
             "src": "etc",
@@ -554,19 +633,19 @@
         {
             "src": "etc",
             "family": "Product",
-            "title": "Work in Product? (talent pool)",
-            "company": "Numan",
+            "title": "Product Manager / Designer",
+            "company": "TiPJAR",
             "fit": "Adjacent",
-            "industry": "Men's health platform",
+            "industry": "Hospitality tipping fintech",
             "location": "London",
             "mode": "Not stated",
             "salary": "",
-            "posted": "2026-11-26",
-            "url": "https://www.escapethecity.org/opportunity/62580-work-in-product-we-want-to-hear-from-you-at-numan",
+            "posted": "2026-11-13",
+            "url": "https://www.escapethecity.org/opportunity/61569-product-manager--designer-at-tipjar",
             "flags": [
-                "Talent pool, not a live vacancy"
+                "Hybrid PM/design role"
             ],
-            "added": "2026-12-10"
+            "added": "2026-12-11"
         },
         {
             "src": "etc",
@@ -582,56 +661,6 @@
             "url": "https://www.escapethecity.org/opportunity/62929-product-assistant-bloomsbury-digital-resources-at-bloomsbury-publishing",
             "flags": [
                 "Below salary range"
-            ],
-            "added": "2026-12-10"
-        },
-        {
-            "src": "etc",
-            "family": "Account Management",
-            "title": "Partnership Account Manager",
-            "company": "Pod Point",
-            "fit": "Core",
-            "industry": "EV charging",
-            "location": "London",
-            "mode": "Not stated",
-            "salary": "",
-            "posted": "2026-11-10",
-            "url": "https://www.escapethecity.org/opportunity/61329-partnership-account-manager-at-pod-point",
-            "flags": [],
-            "added": "2026-12-10"
-        },
-        {
-            "src": "etc",
-            "family": "Account Management",
-            "title": "Technical Account Manager",
-            "company": "Thanks Ben",
-            "fit": "Adjacent",
-            "industry": "Employee benefits platform",
-            "location": "Not captured",
-            "mode": "Not stated",
-            "salary": "",
-            "posted": "2026-11-10",
-            "url": "https://www.escapethecity.org/opportunity/61248-technical-account-manager-at-thanks-ben",
-            "flags": [
-                "Technical AM",
-                "Location not captured"
-            ],
-            "added": "2026-12-10"
-        },
-        {
-            "src": "etc",
-            "family": "Account Management",
-            "title": "Food Service Manager - National Account Manager, UK",
-            "company": "Tony's Chocolonely",
-            "fit": "Outside",
-            "industry": "Ethical chocolate (FMCG)",
-            "location": "Richmond, London",
-            "mode": "Remote - Europe",
-            "salary": "~£46,000 (Esc estimate)",
-            "posted": "2026-12-10",
-            "url": "https://www.escapethecity.org/opportunity/63280-food-service-manager---national-account-manager-uk-at-tonys-chocolonely",
-            "flags": [
-                "FMCG sales"
             ],
             "added": "2026-12-10"
         }
